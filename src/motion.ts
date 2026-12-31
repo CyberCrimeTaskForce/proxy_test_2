@@ -84,7 +84,7 @@ export function motion() {
         })
       })
     }
-    reveal('.programme-heading,.stats,.dates,.details,.logos,.milestones>div')
+    reveal('.programme-heading,.stats,.dates,.details,.logos')
     gsap.utils
       .toArray<HTMLElement>(
         '.event,.gallery figure,.block h2:not(.programme-heading h2),.lead,.mail',
@@ -99,31 +99,14 @@ export function motion() {
           },
           duration: 1.12,
           opacity: 0,
-          rotationX: el.matches('.event') ? 22 : 0,
+          
           transformPerspective: 850,
           y: 54,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
         })
       })
-    gsap.utils.toArray<HTMLElement>('.trails').forEach((el) => {
-      gsap.fromTo(
-        el,
-        { xPercent: -8, rotation: -9 },
-        {
-          xPercent: 5,
-          rotation: 10,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: el.parentElement,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 0.7,
-          },
-        },
-      )
-    })
-    gsap.from('footer>img', {
+    gsap.from('.last-word', {
       yPercent: 40,
       rotationX: 32,
       transformPerspective: 900,

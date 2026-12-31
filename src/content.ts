@@ -27,13 +27,6 @@ export const days = [
   ],
   ['24', 'Finale', 'Flagship finals and closing ceremony'],
 ]
-export const milestones = [
-  ['22 Dec', 'Volunteer call and poster launch'],
-  ['01 Jan', 'Flagship registration opens'],
-  ['02 Jan', 'Tech Expo and research submissions open'],
-  ['07 Jan', 'PROXY film premiere'],
-  ['16 Jan', 'Expo and research submissions close'],
-]
 export interface FestEvent {
   title: string
   category: 'Flagship' | 'Showcase' | 'Sessions' | 'Culture'

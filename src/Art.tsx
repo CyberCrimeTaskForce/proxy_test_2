@@ -88,7 +88,7 @@ function Orbit() {
         cy="120"
         r="4"
         fill="white"
-        style={{ filter: 'drop-shadow(0 0 6px #ff8a3d)' }}
+        style={{ filter: 'drop-shadow(0 0 6px #fff)' }}
       />
     </g>
   )
@@ -177,41 +177,3 @@ export const Art = memo(function Art({ index }: { index: number }) {
   )
 })
 
-export const Trails = memo(function Trails() {
-  return (
-    <>
-      {[0, 1].map((n) => (
-        <svg
-          key={n}
-          className={'trails trail' + n}
-          viewBox="0 0 850 350"
-          fill="none"
-          aria-hidden="true"
-          stroke="currentColor"
-          strokeLinecap="round"
-        >
-          {Array.from({ length: 28 }, (_, i) => (
-            <path
-              key={i}
-              opacity={0.18 + 0.52 * (0.5 + 0.5 * cos(i * 3))}
-              strokeWidth={i % 7 === 0 ? 1.7 : 1}
-              strokeDasharray={i % 2 ? '0.3 6' : '0.3 3'}
-              d={curve(
-                (u, v) => [
-                  430 +
-                    (370 + 65 * cos(tau * v)) * cos(tau * u) +
-                    65 * sin(tau * u * 2 + v * 3),
-                  116 +
-                    sin(tau * u + 0.7 * v) * (120 + 60 * cos(v * 4)) -
-                    110 * cos(u * tau),
-                ],
-                i / 28,
-                180,
-              )}
-            />
-          ))}
-        </svg>
-      ))}
-    </>
-  )
-})

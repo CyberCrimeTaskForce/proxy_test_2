@@ -1,115 +1,37 @@
-dialog.secret {
-  background: #030609;
-  inset: 0;
-  max-width: none;
-  max-height: none;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  margin: 0;
-  overflow: hidden;
-  isolation: isolate;
+dialog.comic {
+  background:#f5f4ef;
+  color:#080808;
+  width:min(570px,93vw);
+  border:0;
 }
-.secret .close {
-  top: max(20px, 4svh);
-  right: var(--edge);
-  z-index: 3;
+.issue {padding:clamp(17px,3vw,28px)}
+.comic .mono {color:#111;margin:8px 0 22px;letter-spacing:.08em}
+.comic .close {border-color:#111;width:36px;height:36px}
+.strip {animation:ink-in .3s ease-out both}
+@keyframes ink-in {from {opacity:0;transform:scale(.95) rotate(-3deg)}}
+.comic h2 {
+  font:italic 1000 clamp(33px,8vw,66px)/1 'Manrope Variable',sans-serif;
+  text-transform:uppercase;
+  transform:skewX(-9deg);
+  margin-bottom:12px;
 }
-.branches {
-  position: absolute;
-  inset: 3% 0 0;
-  margin: auto;
-  width: min(100%, 155svh);
-  height: 100%;
-  background: radial-gradient(ellipse at 50% 55%, #3520167d, transparent 64%);
-  transition: background 0.8s;
+.strip svg {display:block;border:4px solid black;width:100%;background:#f5f4ef}
+.comic .strip p {
+  font-size:clamp(16px,2vw,20px);
+  color:#111;
+  letter-spacing:-.025em;
+  line-height:1.35;
+  font-weight:700;
+  min-height:3em;
 }
-.branches canvas {
-  width: 100%;
-  height: 100%;
-  opacity: 1;
-  cursor: default;
-  pointer-events: none;
-  mask-image: linear-gradient(transparent, black 14%, black 72%, transparent);
-}
-.complete .branches {
-  background: radial-gradient(ellipse at 50% 35%, #1e766b55, transparent 66%);
-  animation: bloom 1.3s both;
-}
-@keyframes bloom {
-  from {
-    filter: brightness(3);
-    scale: 1.13;
-  }
-}
-.stone {
-  width: 60px;
-  height: 65px;
-  position: absolute;
-  transform: translate(-50%, -50%);
-  display: grid;
-  place-items: center;
-  color: var(--jewel);
-}
-.stone svg {
-  width: clamp(20px, 3.7svh, 42px);
-  filter: drop-shadow(0 0 12px var(--jewel));
-  transition:
-    filter 0.4s,
-    transform 0.4s;
-}
-.stone:hover svg,
-.stone:focus-visible svg {
-  transform: translateY(-6px) scale(1.26) rotate(12deg);
-}
-.stone[aria-pressed='true'] svg {
-  transform: scale(0.58);
-  filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 19px var(--jewel))
-    brightness(1.8);
-}
-.secret-copy {
-  position: absolute;
-  inset: auto 0 7%;
-  text-align: center;
-  text-shadow: 0 2px 20px black;
-  pointer-events: none;
-}
-.secret-copy h2 {
-  font-size: clamp(34px, min(7vw, 9svh), 116px);
-  margin-top: 16px;
-}
-.secret-copy p {
-  color: #ffcb87;
-}
-.secret-copy .button {
-  margin: 24px auto 0;
-  background: #05050599;
-  color: white;
-  pointer-events: auto;
-}
-@media (max-aspect-ratio: 1/1) {
-  .branches {
-    height: 72%;
-    top: -15%;
-  }
-  .secret-copy {
-    bottom: 12%;
-  }
-  .stone {
-    width: 48px;
-  }
-  .stone svg {
-    width: 24px;
-  }
-}
-@media (max-height: 530px) {
-  .secret-copy .button {
-    display: none;
-  }
-  .secret-copy {
-    bottom: 4%;
-  }
-  .secret-copy h2 {
-    margin-top: 5px;
-  }
+.pages {display:flex;margin:20px 0 14px;gap:4px}
+.pages button {font:12px var(--mono);min-width:0;flex:1;padding:10px 0;border:2px solid black}
+.pages button:last-child {flex:1.6}
+.pages button[aria-pressed=true] {background:#111;color:#fff}
+.pages button:disabled {opacity:.4;cursor:default;border-style:dashed}
+.pages button:enabled:hover {background:var(--accent);color:black}
+.issue small {font:12px var(--mono)}
+@media(max-width:420px){
+ .comic .mono {font-size:9px}
+ .pages button {font-size:10px}
 }
