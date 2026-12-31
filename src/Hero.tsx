@@ -17,12 +17,12 @@ export function Arrow({ angle = 0 }: { angle?: number }) {
     </svg>
   )
 }
-const links = ['About', 'Events', 'Glimpses', 'Pre-events', 'Sponsors']
+const links = ['Events', 'Glimpses', 'Pre-events', 'About', 'Sponsors']
 export function Brand() {
   return (
     <a className="brand" href="#home" aria-label="Proxy CSE home">
       <img width="27" src="/mark.svg" alt="" />
-      <img width="96" src="/proxy.svg" alt="PROXY" />
+      <img width="96" src="/logotype.svg" alt="PROXY" />
       <span>CSE</span>
     </a>
   )
@@ -91,7 +91,7 @@ function Header() {
     </header>
   )
 }
-const scenes = ['Vortex', 'Möbius', 'Tesseract']
+const scenes = ['Trefoil', 'Möbius', 'Tesseract']
 export function Hero() {
   const [live, setLive] = useState(false)
   const [secret, openSecret] = useState(false)
@@ -107,7 +107,7 @@ export function Hero() {
     let destroy: (() => void) | undefined
     let disposed = false
     const element = canvas.current!
-    if (element.getContext('webgl2', { alpha: true, antialias: false })) {
+    if (element.getContext('webgl2', { alpha: true, antialias: true })) {
       import('./scene')
         .then(({ mount }) => {
           if (!disposed) {
@@ -126,81 +126,62 @@ export function Hero() {
     <>
       <Header />
       <section id="home" className="hero">
-        <div className="sky">
-          <div
-            className="poster"
-            style={{ backgroundImage: 'url(/scene-' + view + '.webp)' }}
-          />
-          <canvas ref={canvas} aria-hidden="true" />
+        <div className="terrain"/>
+        <div className="stars"/>
+        <div className={'sky'+(live?' live':'')}>
+          <svg className="orbit" viewBox="0 0 800 800" aria-hidden="true">
+            <g fill="none" stroke="currentColor">
+              <ellipse cx="400" cy="400" rx="390" ry="219" transform="rotate(-32 400 400)" opacity=".42" strokeWidth=".7"/>
+              <circle cx="400" cy="400" r="346" strokeDasharray="1 8" opacity=".5"/>
+              <ellipse cx="400" cy="400" rx="436" ry="128" transform="rotate(22 400 400)" opacity=".3" strokeWidth=".7"/>
+            </g>
+            {[[105,512],[712,168],[156,246],[600,573],[386,54]].map(([x,y],i)=>
+              <g key={i} transform={'translate('+x+' '+y+')'}>
+                <circle r={i%2?3:2} fill="#ffe384"/>
+                {i%2===1&& <circle r="8" stroke="#ffe384" strokeWidth=".7" fill="none"/>}
+              </g>
+            )}
+          </svg>
+          <div className="poster" style={{backgroundImage:'url(/form-'+view+'.webp)'}}/>
+          <canvas ref={canvas} aria-hidden="true"/>
         </div>
         <div className="intro">
-          <h1
-            aria-label="PROXY 3.0"
-            onPointerMove={(e) => {
-              const box = e.currentTarget.getBoundingClientRect()
-              e.currentTarget.style.setProperty(
-                '--spot',
-                ((e.clientX - box.left) / box.width) * 100 + '%',
-              )
-            }}
-          >
-            {[0, 1, 2, 3, 4].map((i) => (
-              <span style={{ animationDelay: i * 0.08 + 's' }} key={i}>
-                <img src="/logotype.svg" alt="" />
-              </span>
-            ))}
-          </h1>
-          <button
-            className="edition"
-            title="Open a hidden timeline"
-            aria-label="3.0 — Open a hidden timeline"
-            aria-haspopup="dialog"
-            onClick={() => openSecret(true)}
-          >
-            3.0
-          </button>
-          <p className="mono date">
-            21 — 24 JAN 2027 <i /> GEC THRISSUR
+          <p className="mono eyebrow">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17"/>
+            </svg>
+            National Tech Fest
           </p>
-          <a href="#events" className="button primary">
-            Explore Events <Arrow angle={-45} />
-          </a>
+          <div className="title">
+            <h1 aria-label="PROXY 3.0" onPointerMove={e=>{
+              const box=e.currentTarget.getBoundingClientRect()
+              e.currentTarget.style.setProperty('--spot',(e.clientX-box.left)/box.width*100+'%')
+            }}>
+              <img src="/logotype.svg" alt="PROXY"/>
+            </h1>
+            <button className="edition" title="Open a hidden timeline" aria-label="3.0 — Open a hidden timeline" aria-haspopup="dialog" onClick={()=>openSecret(true)}>3.0</button>
+          </div>
+          <p className="mono date">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 11h18"/></svg>
+            21 – 24 Jan 2027 <i />
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+            GEC Thrissur
+          </p>
+          <a href="#events" className="button primary">Explore Events <Arrow angle={-45}/></a>
         </div>
         <div className="hero-base mono">
-          <a className="scroll" href="#about">
-            <Arrow angle={90} /> Scroll to explore
-          </a>
+          <a className="scroll" href="#events" aria-label="Scroll to events"><Arrow angle={90}/> Scroll to explore</a>
           <div className="views">
-            <span aria-live="polite">
-              <b>0{view + 1}</b> / {scenes[view]}
-            </span>
-            <button
-              className="round"
-              aria-label="Previous dimension"
-              onClick={() => setView((view + 2) % 3)}
-            >
-              <Arrow angle={180} />
-            </button>
-            <button
-              className="round"
-              aria-label="Next dimension"
-              onClick={() => setView((view + 1) % 3)}
-            >
-              <Arrow />
+            <span aria-live="polite"><b>0{view+1}</b> <i/> {scenes[view]}</span>
+            <button className="round" aria-label="Previous dimension" onClick={()=>setView((view+2)%3)}><Arrow angle={180}/></button>
+            <button className="round" aria-label="Next dimension" onClick={()=>setView((view+1)%3)}><Arrow/></button>
+            <button hidden={!live} className="play round" aria-label={paused?'Play animation':'Pause animation'} title={paused?'Play animation':'Pause animation'} onClick={()=>pause(!paused)}>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d={paused?'M4 2L14 8L4 14Z':'M4 2H7V14H4ZM10 2H13V14H10Z'}/></svg>
             </button>
           </div>
         </div>
-        <button
-          hidden={!live}
-          className="play"
-          aria-label={paused ? 'Play animation' : 'Pause animation'}
-          title={paused ? 'Play animation' : 'Pause animation'}
-          onClick={() => pause(!paused)}
-        >
-          {paused ? '▶' : 'Ⅱ'}
-        </button>
       </section>
-      {secret && <Timeline close={() => openSecret(false)} />}
+      {secret && <Timeline close={()=>openSecret(false)}/>}
     </>
   )
 }

@@ -113,7 +113,7 @@ figcaption,
 }
 .dates button:hover,
 .dates button[aria-pressed='true'] {
-  color: var(--orange);
+  color: var(--accent);
   border-color: currentColor;
 }
 .schedule-detail {
@@ -306,7 +306,7 @@ footer:before {
   height: 48px;
 }
 footer a:hover:not(.round) {
-  color: var(--orange);
+  color: var(--accent);
 }
 footer > img {
   width: 100%;
@@ -436,7 +436,7 @@ footer > img {
 }
 .programme-heading .mono {
   font-size: clamp(12px, 0.95vw, 18px);
-  color: var(--sand);
+  color: var(--accent);
 }
 .programme-heading p {
   color: #b5afab;
@@ -516,7 +516,7 @@ footer > img {
     rotateY(var(--ry, 0deg));
 }
 .event .mono {
-  color: var(--sand);
+  color: var(--accent);
   font-size: clamp(10px, 0.85vw, 17px);
 }
 .card-title {
