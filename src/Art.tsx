@@ -176,4 +176,3 @@ export const Art = memo(function Art({ index }: { index: number }) {
     </svg>
   )
 })
-

@@ -2,7 +2,7 @@
 // keeps its UV coordinates as the projection moves between shapes.
 export const vertexShader = `
 attribute vec3 seed;
-uniform float time,ratio,pixel,scroll,phase,energy,drag;
+uniform float time,pixel,scroll,phase,energy;
 uniform vec2 cursor;
 varying vec3 color;
 const float tau=6.283185307;
@@ -25,7 +25,7 @@ vec3 tesseract(float t) {
  return edge+width*vec3(sin(j*75.),cos(j*49.),0.);
 }
 void main(){
- float t=time*.16+drag, u=position.x*tau, v=position.y*tau;
+ float t=time*.16, u=position.x*tau, v=position.y*tau;
  float a=u+.09*sin(2.*v+t)+t*.12;
  float w=v+.48*sin(3.*u+.7*t)+.22*cos(5.*u-.3*t)+t*.45;
  float ripple=.16*sin(3.*w+sin(4.*a+t))+.085*sin(6.*a-2.*w+.5*t);
@@ -48,23 +48,13 @@ void main(){
  pos=mix(pos,vortex,smoothstep(2.,3.,b));
  float spread=.002+.062*pow(abs(seed.z),8.)+.002*sin(w*13.);
  pos+=seed*(spread+.017*(1.-abs(b-2.))*step(1.,b));
- pos.xy*=1.+scroll*2.;
- vec2 xy=pos.xy*vec2(1.03,1.17);
- xy.x*=max(1.,.82/ratio);
- vec2 delta=(xy-cursor)*vec2(ratio,1.);
- float proximity=energy*exp(-dot(delta,delta)*4.);
- xy+=turn(.68)*delta*proximity*.31;
- float density=(.24+.52*pow(abs(sin(3.*w+a*2.+t)),3.)+.2*sin(v*39.));
- float bright=density*(.56+.44*seed.x)*(.64+pos.z*.44);
- bright*=smoothstep(.28,.72,length(xy*vec2(1.,1.45)));
- bright*=1.-.95*smoothstep(.63,1.,abs(xy.y));
- bright*=1.-.66*scroll;
- float silver=.65+.56*pow(max(0.,seed.x),5.);
- float hue=.5+.5*sin(2.*a+w+pos.z+.6*t);
- vec3 pigment=mix(vec3(.16,1.6,1.38),vec3(2.,.49,.09),smoothstep(.4,.6,hue));
- color=bright*mix(vec3(silver),pigment*(1.+.8*proximity),smoothstep(.025,.7,proximity));
- gl_Position=vec4(xy,0.,1.);
- gl_PointSize=pixel*(1.11+.41*seed.y+.21*pos.z);
+ float light=.4+.6*seed.y*seed.y;
+ float flicker=.65+.35*sin(seed.x*40.+time*2.);
+ float power=(.014+energy*.41+scroll*.68)*light*flicker;
+ color=power*mix(vec3(1.,.59,.24),vec3(.2,1.,.92),smoothstep(.12,.7,scroll))*(.66+.33*pos.z);
+ pos.xy+=cursor*(.3+.2*pos.z);
+ gl_Position=projectionMatrix*modelViewMatrix*vec4(pos,1.);
+ gl_PointSize=pixel*(1.4+.52*seed.y+.3*pos.z);
 }`
 export const fragmentShader = `
 varying vec3 color;

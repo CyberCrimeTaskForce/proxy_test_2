@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 // Draw the projected edges on a transparent plane. This shares the hero's
 // fourth-axis perspective without opening a second WebGL context.
-export function Projection() {
+export function Projection({ paused }: { paused: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const el = canvas.current!,
@@ -19,7 +19,7 @@ export function Projection() {
       i & 8 ? 1 : -1,
     ])
     const ink = ctx.createLinearGradient(120, 230, 670, 510)
-    ink.addColorStop(0, '#67dcd6')
+    ink.addColorStop(0, '#48ccbe')
     ink.addColorStop(0.43, '#f0e7d9')
     ink.addColorStop(1, '#fa8c45')
     function draw(c: CanvasRenderingContext2D) {
@@ -59,6 +59,7 @@ export function Projection() {
       }
     }
     draw(ctx)
+    if (paused) return
     gsap.registerPlugin(ScrollTrigger)
     const media = gsap.matchMedia()
     media.add('(prefers-reduced-motion:no-preference)', () => {
@@ -75,7 +76,7 @@ export function Projection() {
       })
     })
     return () => media.revert()
-  }, [])
+  }, [paused])
   return (
     <canvas
       ref={canvas}

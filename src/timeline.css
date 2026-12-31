@@ -1,37 +1,108 @@
 dialog.comic {
-  background:#f5f4ef;
-  color:#080808;
-  width:min(570px,93vw);
-  border:0;
+  background: #f5f4ef;
+  color: #080808;
+  width: min(570px, 93vw);
+  border: 0;
 }
-.issue {padding:clamp(17px,3vw,28px)}
-.comic .mono {color:#111;margin:8px 0 22px;letter-spacing:.08em}
-.comic .close {border-color:#111;width:36px;height:36px}
-.strip {animation:ink-in .3s ease-out both}
-@keyframes ink-in {from {opacity:0;transform:scale(.95) rotate(-3deg)}}
+.issue {
+  padding: clamp(17px, 3vw, 28px);
+}
+.comic .mono {
+  color: #111;
+  margin: 8px 0 22px;
+  letter-spacing: 0.08em;
+}
+.comic .close {
+  border-color: #111;
+  width: 36px;
+  height: 36px;
+}
+.strip {
+  animation: ink-in 0.3s ease-out both;
+}
+@keyframes ink-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) rotate(-3deg);
+  }
+}
 .comic h2 {
-  font:italic 1000 clamp(33px,8vw,66px)/1 'Manrope Variable',sans-serif;
-  text-transform:uppercase;
-  transform:skewX(-9deg);
-  margin-bottom:12px;
+  font:
+    italic 1000 clamp(33px, 8vw, 66px)/1 'Manrope Variable',
+    sans-serif;
+  text-transform: uppercase;
+  transform: skewX(-9deg);
+  margin-bottom: 12px;
 }
-.strip svg {display:block;border:4px solid black;width:100%;background:#f5f4ef}
+.strip svg {
+  display: block;
+  border: 4px solid black;
+  width: 100%;
+  background: #f5f4ef;
+}
 .comic .strip p {
-  font-size:clamp(16px,2vw,20px);
-  color:#111;
-  letter-spacing:-.025em;
-  line-height:1.35;
-  font-weight:700;
-  min-height:3em;
+  font-size: clamp(16px, 2vw, 20px);
+  color: #111;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+  font-weight: 700;
+  min-height: 3em;
 }
-.pages {display:flex;margin:20px 0 14px;gap:4px}
-.pages button {font:12px var(--mono);min-width:0;flex:1;padding:10px 0;border:2px solid black}
-.pages button:last-child {flex:1.6}
-.pages button[aria-pressed=true] {background:#111;color:#fff}
-.pages button:disabled {opacity:.4;cursor:default;border-style:dashed}
-.pages button:enabled:hover {background:var(--accent);color:black}
-.issue small {font:12px var(--mono)}
-@media(max-width:420px){
- .comic .mono {font-size:9px}
- .pages button {font-size:10px}
+.pages {
+  display: flex;
+  margin: 20px 0 14px;
+  gap: 4px;
+}
+.pages button {
+  font: 12px var(--mono);
+  min-width: 0;
+  flex: 1;
+  padding: 10px 0;
+  border: 2px solid black;
+}
+.pages button:last-child {
+  flex: 1.6;
+}
+.pages button[aria-pressed='true'] {
+  background: #111;
+  color: #fff;
+}
+.pages button:disabled {
+  opacity: 0.4;
+  cursor: default;
+  border-style: dashed;
+}
+.pages button:enabled:hover {
+  background: var(--accent);
+  color: black;
+}
+.issue small {
+  font: 12px var(--mono);
+}
+@media (max-width: 420px) {
+  .comic .mono {
+    font-size: 9px;
+  }
+  .pages button {
+    font-size: 10px;
+  }
+}
+.ink-code {
+  border-left: 4px solid #111;
+  background: var(--accent);
+  display: inline-block;
+  font: 12px var(--mono);
+  padding: 4px 9px;
+  text-transform: uppercase;
+  rotate: -1deg;
+}
+.strip p {
+  margin: 14px 0;
+}
+dialog.comic::backdrop {
+  background: repeating-conic-gradient(
+    from 22deg,
+    #020911c4 1deg 4deg,
+    #124546ca 4.5deg 6deg
+  );
 }
